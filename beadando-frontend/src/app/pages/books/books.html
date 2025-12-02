@@ -1,0 +1,23 @@
+<div class="page">
+  <h2>Könyvek</h2>
+  <a routerLink="/books/create">Új könyv létrehozása</a>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Cím</th><th>Szerző</th><th>Kategória</th><th>Kiadó</th><th>Ár</th><th>Műveletek</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let b of books">
+        <td>{{b.id}}</td>
+        <td>{{b.title}}</td>
+        <td>{{authors.get(b.authorId)}}</td>
+        <td>{{categories.get(b.categoryId)}}</td>
+        <td>{{publishers.get(b.publisherId)}}</td>
+        <td>{{b.price}}</td>
+        <td>
+          <a [routerLink]="['/books', b.id, 'edit']">Szerkesztés</a>
+          <button (click)="deleteBook(b.id)">Törlés</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

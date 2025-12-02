@@ -1,0 +1,35 @@
+<div class="page">
+  <h2>Vélemények</h2>
+  <div>
+    <label>Könyv:
+      <select [(ngModel)]="new.bookId" name="bookId">
+        <option [ngValue]="0">-- válassz --</option>
+        <option *ngFor="let b of books" [ngValue]="b.id">{{b.title}}</option>
+      </select>
+    </label>
+    <label>Vélemény: <input [(ngModel)]="new.review"/></label>
+    <label>Értékelés: <input type="number" [(ngModel)]="new.rating" min="1" max="5"/></label>
+    <button (click)="add()">Hozzáad</button>
+  </div>
+
+  <table>
+    <tr *ngFor="let r of reviews">
+      <td>{{r.id}}</td>
+      <td *ngIf="editingId !== r.id">{{r.bookId}}</td>
+      <td *ngIf="editingId === r.id">
+        <select [(ngModel)]="editModel.bookId">
+          <option *ngFor="let b of books" [ngValue]="b.id">{{b.title}}</option>
+        </select>
+      </td>
+      <td *ngIf="editingId !== r.id">{{r.review}}</td>
+      <td *ngIf="editingId === r.id"><input [(ngModel)]="editModel.review"/></td>
+      <td *ngIf="editingId !== r.id">{{r.rating}}</td>
+      <td *ngIf="editingId === r.id"><input type="number" [(ngModel)]="editModel.rating" min="1" max="5"/></td>
+      <td>
+        <button *ngIf="editingId !== r.id" (click)="startEdit(r)">Szerkeszt</button>
+        <button *ngIf="editingId === r.id" (click)="saveEdit(r.id)">Mentés</button>
+        <button (click)="delete(r.id)">Törlés</button>
+      </td>
+    </tr>
+  </table>
+</div>

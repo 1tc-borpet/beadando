@@ -1,0 +1,17 @@
+<div class="page">
+  <h2>Szerzők</h2>
+  <div>
+    <input [(ngModel)]="newName" placeholder="Új szerző neve"/><button (click)="add()">Hozzáad</button>
+  </div>
+  <table>
+    <tr *ngFor="let a of authors">
+      <td *ngIf="editingId !== a.id">{{a.name}}</td>
+      <td *ngIf="editingId === a.id"><input [(ngModel)]="editName"/></td>
+      <td>
+        <button *ngIf="editingId !== a.id" (click)="startEdit(a)">Szerkeszt</button>
+        <button *ngIf="editingId === a.id" (click)="saveEdit(a.id)">Mentés</button>
+        <button (click)="delete(a.id)">Törlés</button>
+      </td>
+    </tr>
+  </table>
+</div>

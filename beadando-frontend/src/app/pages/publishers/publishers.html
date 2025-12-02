@@ -1,0 +1,15 @@
+<div class="page">
+  <h2>Kiadók</h2>
+  <div><input [(ngModel)]="newName" placeholder="Új kiadó"/><button (click)="add()">Hozzáad</button></div>
+  <table>
+    <tr *ngFor="let p of publishers">
+      <td *ngIf="editingId !== p.id">{{p.name}}</td>
+      <td *ngIf="editingId === p.id"><input [(ngModel)]="editName"/></td>
+      <td>
+        <button *ngIf="editingId !== p.id" (click)="startEdit(p)">Szerkeszt</button>
+        <button *ngIf="editingId === p.id" (click)="saveEdit(p.id)">Mentés</button>
+        <button (click)="delete(p.id)">Törlés</button>
+      </td>
+    </tr>
+  </table>
+</div>

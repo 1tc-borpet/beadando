@@ -1,0 +1,29 @@
+<div class="page" *ngIf="model">
+  <h2>Könyv szerkesztése</h2>
+  <form (ngSubmit)="save()">
+    <div><label>Cím: <input [(ngModel)]="model.title" name="title" required/></label></div>
+    <div>
+      <label>Szerző:
+        <select [(ngModel)]="model.authorId" name="authorId" required>
+          <option *ngFor="let a of authors" [ngValue]="a.id">{{a.name}}</option>
+        </select>
+      </label>
+    </div>
+    <div>
+      <label>Kategória:
+        <select [(ngModel)]="model.categoryId" name="categoryId" required>
+          <option *ngFor="let c of categories" [ngValue]="c.id">{{c.name}}</option>
+        </select>
+      </label>
+    </div>
+    <div>
+      <label>Kiadó:
+        <select [(ngModel)]="model.publisherId" name="publisherId" required>
+          <option *ngFor="let p of publishers" [ngValue]="p.id">{{p.name}}</option>
+        </select>
+      </label>
+    </div>
+    <div><label>Ár: <input type="number" [(ngModel)]="model.price" name="price" required/></label></div>
+    <button type="submit">Mentés</button>
+  </form>
+</div>
